@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/sheet";
 import { config } from "@/lib/config";
 import { calculateStats, getDeployments } from "@/lib/data";
+import { PROGRAM_IDS } from "@/lib/map-utils";
 import type {
   Deployment,
   DeploymentData,
@@ -21,13 +22,6 @@ import { ChevronLeft, ChevronRight, Menu, X } from "lucide-react";
 import Image from "next/image";
 import { useCallback, useEffect, useMemo, useState } from "react";
 
-const ALL_PROGRAMS: ProgramType[] = [
-  "10bedicu",
-  "keralacare",
-  "palliative-ngo",
-  "hmis",
-];
-
 export default function Home() {
   // Load data once with lazy initialization - this ensures it only loads once
   const [data] = useState<DeploymentData>(() => getDeployments());
@@ -35,7 +29,7 @@ export default function Home() {
   const [searchInput, setSearchInput] = useState("");
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedPrograms, setSelectedPrograms] = useState<Set<ProgramType>>(
-    new Set(ALL_PROGRAMS)
+    () => new Set(PROGRAM_IDS)
   );
   const [selectedDeployment, setSelectedDeployment] =
     useState<Deployment | null>(null);
@@ -185,6 +179,7 @@ export default function Home() {
       onSearchChange={setSearchInput}
       selectedPrograms={selectedPrograms}
       onProgramToggle={handleProgramToggle}
+      onClearPrograms={() => setSelectedPrograms(new Set())}
       stats={stats}
       showLabels={showLabels}
       onShowLabelsChange={setShowLabels}

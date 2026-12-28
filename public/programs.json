@@ -1,0 +1,18 @@
+{
+  "10bedicu": {
+    "label": "10 Bed ICU",
+    "color": "#3B82F6"
+  },
+  "keralacare": {
+    "label": "Kerala Care",
+    "color": "#10B981"
+  },
+  "palliative-ngo": {
+    "label": "Palliative NGO",
+    "color": "#A855F7"
+  },
+  "hmis": {
+    "label": "HMIS",
+    "color": "#F59E0B"
+  }
+}

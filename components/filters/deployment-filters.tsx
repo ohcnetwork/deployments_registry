@@ -6,7 +6,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
 import { Switch } from "@/components/ui/switch";
-import { PROGRAM_COLORS, PROGRAM_LABELS } from "@/lib/map-utils";
+import { PROGRAM_COLORS, PROGRAM_IDS, PROGRAM_LABELS } from "@/lib/map-utils";
 import type {
   Deployment,
   DeploymentStats,
@@ -28,6 +28,7 @@ interface DeploymentFiltersProps {
   onSearchChange: (query: string) => void;
   selectedPrograms: Set<ProgramType>;
   onProgramToggle: (program: ProgramType) => void;
+  onClearPrograms: () => void;
   stats: DeploymentStats;
   showLabels: boolean;
   onShowLabelsChange: (show: boolean) => void;
@@ -38,18 +39,12 @@ interface DeploymentFiltersProps {
   highlightedDeploymentId?: string | null;
 }
 
-const PROGRAMS: ProgramType[] = [
-  "10bedicu",
-  "keralacare",
-  "palliative-ngo",
-  "hmis",
-];
-
 export function DeploymentFilters({
   searchQuery,
   onSearchChange,
   selectedPrograms,
   onProgramToggle,
+  onClearPrograms,
   stats,
   showLabels,
   onShowLabelsChange,
@@ -184,7 +179,7 @@ export function DeploymentFilters({
               <Button
                 variant="ghost"
                 size="sm"
-                onClick={() => PROGRAMS.forEach((p) => onProgramToggle(p))}
+                onClick={onClearPrograms}
                 className="h-auto px-2 py-1 text-xs"
               >
                 Clear
@@ -193,7 +188,7 @@ export function DeploymentFilters({
           </div>
           {isProgramsExpanded && (
             <div className="space-y-2">
-              {PROGRAMS.map((program) => {
+              {PROGRAM_IDS.map((program) => {
                 const count = stats.byProgram[program] || 0;
                 const isSelected = selectedPrograms.has(program);
 
