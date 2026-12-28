@@ -106,7 +106,19 @@ export default function Home() {
     });
   }, [data, selectedPrograms, searchQuery]);
 
+  const handleClosePopup = useCallback(() => {
+    setSelectedDeployment(null);
+    setHighlightedDeploymentId(null);
+  }, []);
+
   const handleProgramToggle = (program: ProgramType) => {
+    if (
+      selectedDeployment?.program === program &&
+      selectedPrograms.has(program)
+    ) {
+      handleClosePopup();
+    }
+
     setSelectedPrograms((prev) => {
       const newSet = new Set(prev);
       if (newSet.has(program)) {
@@ -125,11 +137,6 @@ export default function Home() {
     setIsFilterOpen(false);
   };
 
-  const handleClosePopup = useCallback(() => {
-    setSelectedDeployment(null);
-    setHighlightedDeploymentId(null);
-  }, []);
-
   // Navigation functions for previous/next deployment in filtered list
   const currentDeploymentIndex = useMemo(() => {
     if (!selectedDeployment) return -1;
@@ -143,13 +150,20 @@ export default function Home() {
   }, [currentDeploymentIndex, filteredDeployments]);
 
   const handleNextDeployment = useCallback(() => {
-    if (currentDeploymentIndex >= filteredDeployments.length - 1) return;
+    if (
+      currentDeploymentIndex < 0 ||
+      currentDeploymentIndex >= filteredDeployments.length - 1
+    ) {
+      return;
+    }
     const nextDeployment = filteredDeployments[currentDeploymentIndex + 1];
     handleDeploymentClick(nextDeployment);
   }, [currentDeploymentIndex, filteredDeployments]);
 
   const hasPrevious = currentDeploymentIndex > 0;
-  const hasNext = currentDeploymentIndex < filteredDeployments.length - 1;
+  const hasNext =
+    currentDeploymentIndex >= 0 &&
+    currentDeploymentIndex < filteredDeployments.length - 1;
 
   // Keyboard navigation for previous/next deployment
   useEffect(() => {
