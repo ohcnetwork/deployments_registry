@@ -179,7 +179,10 @@ export default function Home() {
       onSearchChange={setSearchInput}
       selectedPrograms={selectedPrograms}
       onProgramToggle={handleProgramToggle}
-      onClearPrograms={() => setSelectedPrograms(new Set())}
+      onClearPrograms={() => {
+        handleClosePopup();
+        setSelectedPrograms(new Set());
+      }}
       stats={stats}
       showLabels={showLabels}
       onShowLabelsChange={setShowLabels}
