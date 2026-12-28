@@ -1,25 +1,19 @@
 import type { ProgramType } from "@/types/deployment";
 
-/**
- * Color scheme for different program types
- * Using vibrant colors that work well on maps
- */
-export const PROGRAM_COLORS: Record<ProgramType, string> = {
-  "10bedicu": "#3B82F6", // Blue
-  keralacare: "#10B981", // Green
-  "palliative-ngo": "#A855F7", // Purple
-  hmis: "#F59E0B", // Orange
-};
+import programMetadata from "../public/programs.json" with { type: "json" };
 
-/**
- * Get display name for program type
- */
-export const PROGRAM_LABELS: Record<ProgramType, string> = {
-  "10bedicu": "10 Bed ICU",
-  keralacare: "Kerala Care",
-  "palliative-ngo": "Palliative NGO",
-  hmis: "HMIS",
-};
+const programs: Record<ProgramType, { label: string; color: string }> =
+  programMetadata;
+
+export const PROGRAM_IDS = Object.keys(programs) as ProgramType[];
+
+export const PROGRAM_COLORS = Object.fromEntries(
+  PROGRAM_IDS.map((id) => [id, programs[id].color])
+) as Record<ProgramType, string>;
+
+export const PROGRAM_LABELS = Object.fromEntries(
+  PROGRAM_IDS.map((id) => [id, programs[id].label])
+) as Record<ProgramType, string>;
 
 /**
  * Create a marker element for the map

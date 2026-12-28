@@ -2,7 +2,9 @@
  * TypeScript types for deployment data
  */
 
-export type ProgramType = "10bedicu" | "keralacare" | "palliative-ngo" | "hmis";
+import type programMetadata from "../public/programs.json";
+
+export type ProgramType = keyof typeof programMetadata;
 
 export interface Address {
   street?: string;

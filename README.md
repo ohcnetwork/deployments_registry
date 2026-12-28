@@ -70,7 +70,7 @@ Deployment data is stored in `public/deployments.json`. Each deployment has:
   "id": "unique-id",
   "name": "Deployment Name",
   "description": "Description",
-  "program": "10bedicu" | "keralacare" | "palliative-ngo" | "hmis",
+  "program": "10bedicu",
   "location": {
     "latitude": 0.0,
     "longitude": 0.0,
@@ -84,6 +84,14 @@ Deployment data is stored in `public/deployments.json`. Each deployment has:
   "status": "active"              // Optional
 }
 ```
+
+### Programs
+
+Program IDs, labels and map colors are defined in `public/programs.json`. Add a key to that
+file before referencing it in `public/deployments.json`. The filter list and initial selection
+come from the configured keys, and each count comes from the deployments with that program ID.
+A configured program with no deployments has a count of zero. Rebuild the static site to publish
+configuration changes.
 
 ## White-labeling
 
